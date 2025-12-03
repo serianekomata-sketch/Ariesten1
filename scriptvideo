@@ -10,16 +10,16 @@ const chapters = [
   {
     id: 2,
     title: "Chapitre II",
-    videoUrl: "https://www.dropbox.com/scl/fi/aeq8rgl9v4x4ga7swwbgw/FESTIVAL.mp4?rlkey=gw0hyefnsmfc9w1ultwgnhewn&raw=1",
+    videoUrl: "https://www.dropbox.com/scl/fi/vds8lr3tcl9ypli43n73k/FESTIVAL.mp4?rlkey=ku023nv9oc1bkk0xyc9x64bpv&st=9hg07zvk&raw=1",
     unlocked: true,
-    thumbnail: "https://2img.net/i.imgur.com/UTnMbpp.png"
+    thumbnail: "https://i.imgur.com/ZYUHm1T.png"
   },
   {
     id: 3,
     title: "Chapitre III",
-    videoUrl: "https://www.dropbox.com/scl/fi/VOTRE_LIEN_CHAPITRE_3/CHAPITRE3.mp4?rlkey=VOTRE_CLE&raw=1",
+    videoUrl: "https://www.dropbox.com/scl/fi/m9ygkna906fi26cnto3pq/EPILOGUE.mp4?rlkey=z5syhmv4b8gdro85l1u24yj18&st=vgj2pttr&raw=1",
     unlocked: true,
-    thumbnail: "https://2img.net/i.imgur.com/UTnMbpp.png"
+    thumbnail: "https://i.imgur.com/UNstXTH.png"
   }
 ];
 

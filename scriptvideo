@@ -1,0 +1,116 @@
+// Configuration des chapitres
+const chapters = [
+  {
+    id: 1,
+    title: "Chapitre I",
+    videoUrl: "https://www.dropbox.com/scl/fi/gi2dj4h1fkosd2pjhgrc5/GENESE.mp4?rlkey=3u4z0lz6rxwz2u3q7xpd6efvw&raw=1",
+    unlocked: true,
+    thumbnail: "https://2img.net/i.imgur.com/UTnMbpp.png"
+  },
+  {
+    id: 2,
+    title: "Chapitre II",
+    videoUrl: "https://www.dropbox.com/scl/fi/aeq8rgl9v4x4ga7swwbgw/FESTIVAL.mp4?rlkey=gw0hyefnsmfc9w1ultwgnhewn&raw=1",
+    unlocked: true,
+    thumbnail: "https://2img.net/i.imgur.com/UTnMbpp.png"
+  },
+  {
+    id: 3,
+    title: "Chapitre III",
+    videoUrl: "https://www.dropbox.com/scl/fi/VOTRE_LIEN_CHAPITRE_3/CHAPITRE3.mp4?rlkey=VOTRE_CLE&raw=1",
+    unlocked: true,
+    thumbnail: "https://2img.net/i.imgur.com/UTnMbpp.png"
+  }
+];
+
+let currentChapter = 3; // On commence par afficher le chapitre III
+
+// Fonction pour charger une vidéo dans le lecteur principal
+function loadVideo(chapterId) {
+  const chapter = chapters.find(c => c.id === chapterId);
+  if (!chapter || !chapter.unlocked || !chapter.videoUrl) return;
+  
+  currentChapter = chapterId;
+  
+  const mainWrapper = document.getElementById('mainVideoWrapper');
+  const titleElement = document.getElementById('currentChapterTitle');
+  
+  // Mettre à jour le titre
+  titleElement.textContent = chapter.title;
+  
+  // Affichage avec miniature (poster)
+  mainWrapper.innerHTML = `
+    <video controls poster="${chapter.thumbnail}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+      <source src="${chapter.videoUrl}" type="video/mp4">
+      Votre navigateur ne supporte pas la balise vidéo.
+    </video>
+  `;
+  
+  renderChapters();
+}
+
+// Fonction pour générer l'affichage des chapitres
+function renderChapters() {
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = '';
+  
+  // On affiche seulement les chapitres qui ne sont pas actuellement affichés en haut
+  const chaptersToShow = chapters.filter(chapter => chapter.id !== currentChapter);
+  
+  chaptersToShow.forEach(chapter => {
+    const card = document.createElement('div');
+    card.className = `chapter-card ${chapter.unlocked ? 'unlocked' : 'locked'}`;
+    
+    if (chapter.unlocked && chapter.videoUrl) {
+      card.onclick = () => loadVideo(chapter.id);
+    }
+    
+    if (chapter.unlocked) {
+      const thumbnailStyle = chapter.thumbnail 
+        ? `background: url('${chapter.thumbnail}') center/cover;` 
+        : `background: linear-gradient(135deg, rgb(28 98 135 / 40%), rgb(39 128 219 / 40%));`;
+      
+      card.innerHTML = `
+        <div class="chapter-badge badge-unlocked">${chapter.title}</div>
+        <div class="chapter-thumbnail">
+          <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; ${thumbnailStyle} display: flex; align-items: center; justify-content: center;">
+            ${!chapter.thumbnail ? `
+              <svg style="width: 4rem; height: 4rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            ` : ''}
+          </div>
+        </div>
+        <div class="progress-bar" style="width: 100%;"></div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="chapter-badge badge-locked">${chapter.title}</div>
+        <div class="chapter-thumbnail">
+          <div class="chapter-locked">
+            <div class="locked-overlay"></div>
+            <div class="locked-content">
+              <div class="question-mark-circle">
+                <div class="question-mark">?</div>
+              </div>
+              <svg class="lock-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="coming-soon">
+          <p class="coming-soon-text">Bientôt disponible</p>
+        </div>
+      `;
+    }
+    
+    grid.appendChild(card);
+  });
+}
+
+// Initialiser l'affichage au chargement
+document.addEventListener('DOMContentLoaded', () => {
+  loadVideo(3); // Charger le chapitre III par défaut
+});
